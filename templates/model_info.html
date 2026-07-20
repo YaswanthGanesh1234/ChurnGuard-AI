@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Model Information — ChurnGuard AI{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-2">
+    <div>
+      <h2 class="section-title mb-0">Model Leaderboard</h2>
+      <p class="text-muted mb-0">All 8 candidate models, ranked by ROC-AUC on the held-out test set.</p>
+    </div>
+    <form action="{{ url_for('retrain') }}" method="post" data-loading>
+      <button type="submit" class="btn btn-brand">
+        <i class="fa-solid fa-rotate me-2"></i>Retrain Models
+      </button>
+    </form>
+  </div>
+
+  {% if leaderboard %}
+  <div class="app-card p-4 mt-4">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Model</th>
+            <th>ROC-AUC</th>
+            <th>Accuracy</th>
+            <th>F1 Score</th>
+            <th>CV ROC-AUC (mean)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in leaderboard %}
+          <tr class="{{ 'table-success' if loop.index == 1 else '' }}">
+            <td>{{ loop.index }}</td>
+            <td class="fw-semibold">
+              {% if loop.index == 1 %}<i class="fa-solid fa-trophy text-warning me-1"></i>{% endif %}
+              {{ row.model }}
+            </td>
+            <td>{{ "%.4f"|format(row.roc_auc) }}</td>
+            <td>{{ "%.4f"|format(row.accuracy) }}</td>
+            <td>{{ "%.4f"|format(row.f1_score) }}</td>
+            <td>{{ "%.4f"|format(row.cv_roc_auc_mean) }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  {% if metrics %}
+  <div class="app-card p-4 mt-4">
+    <h5 class="fw-bold mb-3"><i class="fa-solid fa-award text-primary me-2"></i>Best Model: {{ metrics.best_model }}</h5>
+    <pre class="small text-muted mb-0" style="white-space: pre-wrap;">{{ metrics.models[metrics.best_model].classification_report }}</pre>
+  </div>
+  {% endif %}
+
+  {% else %}
+  <div class="app-card p-5 text-center mt-4">
+    <i class="fa-solid fa-robot fa-3x text-muted mb-3"></i>
+    <h5>No trained models yet</h5>
+    <p class="text-muted">Run <code>python train.py</code>, or click "Retrain Models" above, to populate this leaderboard.</p>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

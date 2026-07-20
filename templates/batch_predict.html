@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Batch Prediction — ChurnGuard AI{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <h2 class="section-title">Batch Prediction</h2>
+  <p class="section-subtitle">Upload a CSV of customers to score them all at once.</p>
+
+  <div class="app-card p-4 mb-4">
+    <form method="post" enctype="multipart/form-data" data-loading class="row g-3 align-items-end">
+      <div class="col-md-8">
+        <label class="form-label">Customer CSV file</label>
+        <input class="form-control" type="file" name="csv_file" accept=".csv" required>
+        <div class="form-text">Expected columns match the prediction form fields (gender, tenure, Contract, MonthlyCharges, etc.).</div>
+      </div>
+      <div class="col-md-4">
+        <button type="submit" class="btn btn-brand w-100">
+          <i class="fa-solid fa-upload me-2"></i>Run Batch Prediction
+        </button>
+      </div>
+    </form>
+  </div>
+
+  {% if table %}
+  <div class="app-card p-4">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+      <div>
+        <span class="badge badge-model me-2">{{ row_count }} rows scored</span>
+        <span class="badge bg-danger">{{ churn_count }} predicted churn</span>
+      </div>
+      <a href="{{ url_for('download_batch_csv') }}" class="btn btn-outline-secondary btn-sm">
+        <i class="fa-solid fa-download me-1"></i>Download Full CSV
+      </a>
+    </div>
+    <div class="table-responsive">
+      {{ table|safe }}
+    </div>
+    <p class="text-muted small mb-0">Showing first 50 rows. Download the CSV for the complete result set.</p>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

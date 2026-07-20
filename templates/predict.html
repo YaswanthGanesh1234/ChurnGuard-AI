@@ -1,0 +1,237 @@
+{% extends "base.html" %}
+{% block title %}Predict Churn — ChurnGuard AI{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <h2 class="section-title">Customer Churn Predictor</h2>
+  <p class="section-subtitle">Fill in customer details to get an instant churn risk assessment.</p>
+
+  <div class="row g-4">
+    <div class="col-lg-7">
+      <div class="app-card p-4">
+        <form method="post" data-loading>
+          <div class="row g-3">
+            <div class="col-12">
+              <label class="form-label">Customer Name</label>
+              <input type="text" class="form-control" name="customer_name" placeholder="e.g. Jane Doe" value="{{ record.customer_name if record else '' }}">
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Gender</label>
+              <select class="form-select" name="gender">
+                <option value="Female">Female</option>
+                <option value="Male">Male</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Senior Citizen</label>
+              <select class="form-select" name="SeniorCitizen">
+                <option value="0">No</option>
+                <option value="1">Yes</option>
+              </select>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Partner</label>
+              <select class="form-select" name="Partner">
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Dependents</label>
+              <select class="form-select" name="Dependents">
+                <option value="No">No</option>
+                <option value="Yes">Yes</option>
+              </select>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Tenure (months)</label>
+              <input type="number" min="0" max="100" step="1" class="form-control" name="tenure" value="12" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Contract</label>
+              <select class="form-select" name="Contract">
+                <option value="Month-to-month">Month-to-month</option>
+                <option value="One year">One year</option>
+                <option value="Two year">Two year</option>
+              </select>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Phone Service</label>
+              <select class="form-select" name="PhoneService">
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Multiple Lines</label>
+              <select class="form-select" name="MultipleLines">
+                <option value="No">No</option>
+                <option value="Yes">Yes</option>
+                <option value="No phone service">No phone service</option>
+              </select>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Internet Service</label>
+              <select class="form-select" name="InternetService" id="internetService">
+                <option value="Fiber optic">Fiber optic</option>
+                <option value="DSL">DSL</option>
+                <option value="No">No</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Payment Method</label>
+              <select class="form-select" name="PaymentMethod">
+                <option value="Electronic check">Electronic check</option>
+                <option value="Mailed check">Mailed check</option>
+                <option value="Bank transfer (automatic)">Bank transfer (automatic)</option>
+                <option value="Credit card (automatic)">Credit card (automatic)</option>
+              </select>
+            </div>
+
+            <div class="col-md-4">
+              <label class="form-label">Online Security</label>
+              <select class="form-select" name="OnlineSecurity">
+                <option value="No">No</option>
+                <option value="Yes">Yes</option>
+                <option value="No internet service">No internet service</option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Online Backup</label>
+              <select class="form-select" name="OnlineBackup">
+                <option value="No">No</option>
+                <option value="Yes">Yes</option>
+                <option value="No internet service">No internet service</option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Device Protection</label>
+              <select class="form-select" name="DeviceProtection">
+                <option value="No">No</option>
+                <option value="Yes">Yes</option>
+                <option value="No internet service">No internet service</option>
+              </select>
+            </div>
+
+            <div class="col-md-4">
+              <label class="form-label">Tech Support</label>
+              <select class="form-select" name="TechSupport">
+                <option value="No">No</option>
+                <option value="Yes">Yes</option>
+                <option value="No internet service">No internet service</option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Streaming TV</label>
+              <select class="form-select" name="StreamingTV">
+                <option value="No">No</option>
+                <option value="Yes">Yes</option>
+                <option value="No internet service">No internet service</option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Streaming Movies</label>
+              <select class="form-select" name="StreamingMovies">
+                <option value="No">No</option>
+                <option value="Yes">Yes</option>
+                <option value="No internet service">No internet service</option>
+              </select>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Paperless Billing</label>
+              <select class="form-select" name="PaperlessBilling">
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+              </select>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">Monthly Charges ($)</label>
+              <input type="number" min="0" step="0.01" class="form-control" name="MonthlyCharges" value="70.35" required>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">Total Charges ($)</label>
+              <input type="number" min="0" step="0.01" class="form-control" name="TotalCharges" value="845.5">
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-brand w-100 mt-4">
+            <i class="fa-solid fa-magnifying-glass-chart me-2"></i>Predict Churn
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div class="col-lg-5">
+      {% if result %}
+      <div class="app-card p-4 animate-fade-up">
+        <h5 class="fw-bold mb-3">Prediction Result</h5>
+
+        <div class="text-center mb-3">
+          <span class="risk-badge risk-{{ result.risk_level|lower }}">
+            <i class="fa-solid {{ 'fa-circle-check' if result.prediction == 'No Churn' else 'fa-triangle-exclamation' }} me-1"></i>
+            {{ result.prediction }}
+          </span>
+        </div>
+
+        <div class="row text-center g-3 mb-3">
+          <div class="col-4">
+            <div class="fs-4 fw-bold">{{ (result.probability * 100)|round(1) }}%</div>
+            <div class="text-muted small">Churn Probability</div>
+          </div>
+          <div class="col-4">
+            <div class="fs-4 fw-bold">{{ (result.confidence * 100)|round(1) }}%</div>
+            <div class="text-muted small">Confidence</div>
+          </div>
+          <div class="col-4">
+            <div class="fs-4 fw-bold">{{ result.risk_level }}</div>
+            <div class="text-muted small">Risk Level</div>
+          </div>
+        </div>
+
+        <div class="progress mb-3" style="height: 10px;">
+          <div class="progress-bar bg-danger" role="progressbar" style="width: {{ (result.probability * 100)|round(1) }}%;"></div>
+        </div>
+
+        <div class="alert alert-info small mb-3">
+          <i class="fa-solid fa-lightbulb me-1"></i>
+          <strong>Recommendation:</strong> {{ result.recommendation }}
+        </div>
+
+        {% if result.top_features %}
+        <h6 class="fw-bold">Top Contributing Features</h6>
+        <ul class="list-group list-group-flush mb-3">
+          {% for f in result.top_features %}
+          <li class="list-group-item d-flex justify-content-between px-0">
+            <span>{{ f.feature }}</span>
+            <span class="text-muted">{{ f.importance }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+
+        <div class="d-flex justify-content-between align-items-center small text-muted mb-3">
+          <span>Model used:</span>
+          <span class="badge badge-model">{{ result.model_used }}</span>
+        </div>
+
+        <a href="{{ url_for('download_report') }}" class="btn btn-outline-secondary w-100">
+          <i class="fa-solid fa-file-pdf me-2"></i>Download PDF Report
+        </a>
+      </div>
+      {% else %}
+      <div class="app-card p-5 text-center h-100 d-flex flex-column justify-content-center">
+        <i class="fa-solid fa-chart-simple fa-3x text-muted mb-3"></i>
+        <h5>No prediction yet</h5>
+        <p class="text-muted mb-0">Fill in the form and click "Predict Churn" to see the result here.</p>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

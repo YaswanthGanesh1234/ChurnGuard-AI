@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block title %}ChurnGuard AI — Predict Customer Churn{% endblock %}
+
+{% block content %}
+<section class="hero-section">
+  <div class="container text-center animate-fade-up">
+    <h1 class="hero-title mb-3">
+      Predict Customer <span class="hero-gradient-text">Churn</span> Before It Happens
+    </h1>
+    <p class="hero-subtitle mx-auto" style="max-width: 640px;">
+      An end-to-end machine learning system that scores every customer's churn risk in
+      real time, explains *why*, and recommends how to keep them.
+    </p>
+    <div class="d-flex justify-content-center gap-3 mt-4 flex-wrap">
+      <a href="{{ url_for('predict_page') }}" class="btn btn-brand btn-lg">
+        <i class="fa-solid fa-wand-magic-sparkles me-2"></i>Try a Prediction
+      </a>
+      <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary btn-lg">
+        <i class="fa-solid fa-gauge-high me-2"></i>View Dashboard
+      </a>
+    </div>
+
+    {% if stats %}
+    <div class="row mt-5 justify-content-center g-3">
+      <div class="col-6 col-md-3">
+        <div class="app-card p-3">
+          <div class="fs-3 fw-bold">{{ stats.total_customers }}</div>
+          <div class="text-muted small">Customers Analyzed</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="app-card p-3">
+          <div class="fs-3 fw-bold">{{ stats.churn_rate }}%</div>
+          <div class="text-muted small">Historical Churn Rate</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="app-card p-3">
+          <div class="fs-3 fw-bold">8</div>
+          <div class="text-muted small">ML Models Compared</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="app-card p-3">
+          <div class="fs-3 fw-bold">SHAP</div>
+          <div class="text-muted small">Explainable AI</div>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="container py-4">
+  <h2 class="section-title text-center">Everything you need to fight churn</h2>
+  <p class="section-subtitle text-center">A complete, production-style ML workflow behind a clean interface.</p>
+
+  <div class="row g-4">
+    <div class="col-md-4">
+      <div class="app-card p-4 h-100">
+        <div class="feature-icon"><i class="fa-solid fa-bolt"></i></div>
+        <h5 class="fw-bold">Instant Predictions</h5>
+        <p class="text-muted mb-0">Score a single customer or an entire CSV batch in seconds, with confidence and risk tier.</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="app-card p-4 h-100">
+        <div class="feature-icon"><i class="fa-solid fa-diagram-project"></i></div>
+        <h5 class="fw-bold">8 Models, Auto-Selected</h5>
+        <p class="text-muted mb-0">Logistic Regression, Random Forest, XGBoost and more — the best ROC-AUC wins automatically.</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="app-card p-4 h-100">
+        <div class="feature-icon"><i class="fa-solid fa-eye"></i></div>
+        <h5 class="fw-bold">Explainable AI</h5>
+        <p class="text-muted mb-0">SHAP values reveal exactly which features push a customer toward churn.</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="app-card p-4 h-100">
+        <div class="feature-icon"><i class="fa-solid fa-table-list"></i></div>
+        <h5 class="fw-bold">Batch Upload</h5>
+        <p class="text-muted mb-0">Upload a customer CSV and get predictions for every row, exportable back to CSV.</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="app-card p-4 h-100">
+        <div class="feature-icon"><i class="fa-solid fa-file-pdf"></i></div>
+        <h5 class="fw-bold">PDF Reports</h5>
+        <p class="text-muted mb-0">Download a polished PDF summary for any individual prediction.</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="app-card p-4 h-100">
+        <div class="feature-icon"><i class="fa-solid fa-chart-pie"></i></div>
+        <h5 class="fw-bold">Interactive Dashboard</h5>
+        <p class="text-muted mb-0">Live Plotly charts and KPIs summarizing churn risk across your customer base.</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

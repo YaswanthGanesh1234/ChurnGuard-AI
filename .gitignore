@@ -1,0 +1,44 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Environment variables
+.env
+
+# Model artifacts & generated data (regenerate with `python train.py`)
+models/*.pkl
+models/*.json
+dataset/*.csv
+logs/*.log
+logs/*.csv
+logs/batch_results/*
+logs/reports/*
+static/images/*.png
+
+# Keep folder structure
+!models/.gitkeep
+!dataset/.gitkeep
+!logs/.gitkeep
+!static/images/.gitkeep
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+
+# Jupyter
+.ipynb_checkpoints/

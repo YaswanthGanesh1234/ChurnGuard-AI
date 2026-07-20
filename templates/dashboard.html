@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — ChurnGuard AI{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <h2 class="section-title">Churn Dashboard</h2>
+  <p class="section-subtitle">Aggregate KPIs and interactive charts across the full customer base.</p>
+
+  {% if kpis %}
+  <div class="row g-3 mb-4">
+    <div class="col-6 col-md-4 col-lg">
+      <div class="kpi-card kpi-1">
+        <i class="fa-solid fa-users"></i>
+        <div class="kpi-value">{{ kpis.total_customers }}</div>
+        <div>Total Customers</div>
+      </div>
+    </div>
+    <div class="col-6 col-md-4 col-lg">
+      <div class="kpi-card kpi-2">
+        <i class="fa-solid fa-arrow-trend-down"></i>
+        <div class="kpi-value">{{ kpis.churn_pct }}%</div>
+        <div>Predicted Churn Rate</div>
+      </div>
+    </div>
+    <div class="col-6 col-md-4 col-lg">
+      <div class="kpi-card kpi-3">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        <div class="kpi-value">{{ kpis.high_risk }}</div>
+        <div>High-Risk Customers</div>
+      </div>
+    </div>
+    <div class="col-6 col-md-4 col-lg">
+      <div class="kpi-card kpi-4">
+        <i class="fa-solid fa-dollar-sign"></i>
+        <div class="kpi-value">${{ kpis.avg_monthly_charges }}</div>
+        <div>Avg. Monthly Charges</div>
+      </div>
+    </div>
+    <div class="col-6 col-md-4 col-lg">
+      <div class="kpi-card kpi-5">
+        <i class="fa-solid fa-hourglass-half"></i>
+        <div class="kpi-value">{{ kpis.avg_tenure }}</div>
+        <div>Avg. Tenure (months)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-lg-6">
+      <div class="app-card p-3">
+        <div id="contractChart"></div>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="app-card p-3">
+        <div id="internetChart"></div>
+      </div>
+    </div>
+    <div class="col-12">
+      <div class="app-card p-3">
+        <div id="scatterChart"></div>
+      </div>
+    </div>
+  </div>
+
+  {% else %}
+  <div class="app-card p-5 text-center">
+    <i class="fa-solid fa-gauge-high fa-3x text-muted mb-3"></i>
+    <h5>No data available yet</h5>
+    <p class="text-muted">Run <code>python train.py</code> to generate the dataset and populate this dashboard.</p>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+{% if graphs %}
+<script>
+  const contractChart = {{ graphs.contract_chart|safe }};
+  const scatterChart = {{ graphs.scatter_chart|safe }};
+  const internetChart = {{ graphs.internet_chart|safe }};
+  Plotly.newPlot("contractChart", contractChart.data, contractChart.layout, {responsive: true});
+  Plotly.newPlot("scatterChart", scatterChart.data, scatterChart.layout, {responsive: true});
+  Plotly.newPlot("internetChart", internetChart.data, internetChart.layout, {responsive: true});
+</script>
+{% endif %}
+{% endblock %}

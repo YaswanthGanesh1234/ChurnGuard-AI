@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}About — ChurnGuard AI{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <h2 class="section-title">About This Project</h2>
+  <p class="section-subtitle">A complete, professional-grade churn prediction system.</p>
+
+  <div class="row g-4">
+    <div class="col-lg-8">
+      <div class="app-card p-4 mb-4">
+        <h5 class="fw-bold"><i class="fa-solid fa-bullseye me-2 text-primary"></i>Objective</h5>
+        <p class="text-muted">
+          ChurnGuard AI is an end-to-end Machine Learning web application that predicts whether a
+          telecom customer is likely to leave a company (churn), based on their account, service and
+          billing information. It demonstrates a realistic ML engineering workflow: data cleaning,
+          feature engineering, model comparison, hyperparameter tuning, explainability, and a
+          production-style web interface.
+        </p>
+      </div>
+
+      <div class="app-card p-4 mb-4">
+        <h5 class="fw-bold"><i class="fa-solid fa-diagram-project me-2 text-primary"></i>Machine Learning Pipeline</h5>
+        <ol class="text-muted mb-0">
+          <li>Data loading &amp; cleaning (missing values, duplicates, type coercion)</li>
+          <li>Feature engineering (tenure buckets, average monthly spend)</li>
+          <li>Categorical encoding &amp; feature scaling</li>
+          <li>Training 8 candidate classifiers with grid-search hyperparameter tuning</li>
+          <li>Evaluation via Accuracy, Precision, Recall, F1, ROC-AUC, Confusion Matrix, Cross-Validation</li>
+          <li>Automatic selection of the best model by ROC-AUC</li>
+          <li>SHAP-based explainability for both global and local interpretation</li>
+        </ol>
+      </div>
+
+      <div class="app-card p-4">
+        <h5 class="fw-bold"><i class="fa-solid fa-layer-group me-2 text-primary"></i>Tech Stack</h5>
+        <div class="d-flex flex-wrap gap-2">
+          {% for tech in ["Python 3.12","Flask","Scikit-learn","XGBoost","Pandas","NumPy","SHAP","Matplotlib","Plotly","Bootstrap 5","Gunicorn"] %}
+          <span class="badge badge-model px-3 py-2">{{ tech }}</span>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-4">
+      <div class="app-card p-4">
+        <h5 class="fw-bold mb-3"><i class="fa-solid fa-list-check me-2 text-primary"></i>Key Features</h5>
+        <ul class="text-muted mb-0">
+          <li>Single &amp; batch predictions</li>
+          <li>PDF report export</li>
+          <li>CSV export</li>
+          <li>Prediction history with search &amp; pagination</li>
+          <li>One-click model retraining</li>
+          <li>Dark / light theme</li>
+          <li>Fully responsive UI</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
